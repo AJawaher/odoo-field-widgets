@@ -1,0 +1,19 @@
+.o_field_year {
+    .o_field_year_picker_btn {
+        color: var(--o-main-text-color, #212529);
+        line-height: 1;
+
+        &:hover {
+            color: var(--o-brand-primary, #714b67);
+        }
+    }
+}
+
+// Year-picker reuses Odoo's standard datetime picker styling. We only need
+// to lock the grid to a 4x3 layout (years instead of months/quarters).
+.o_year_picker {
+    &.o_datetime_picker {
+        --DateTimePicker__Template-rows: 3;
+        --DateTimePicker__Template-columns: 4;
+    }
+}

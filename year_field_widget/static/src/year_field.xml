@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="year_field_widget.YearField">
+        <div class="o_field_year d-flex align-items-center" t-ref="root">
+            <span t-if="props.readonly" class="text-truncate" t-esc="displayString"/>
+            <t t-else="">
+                <input type="text"
+                       class="o_input"
+                       autocomplete="off"
+                       t-att-id="props.id"
+                       t-att-placeholder="props.placeholder"
+                       t-att-value="displayString"
+                       t-on-focus="onInputFocus"
+                       t-on-change="onInputChange"
+                       t-on-keydown="onInputKeydown"/>
+                <button type="button"
+                        class="o_field_year_picker_btn btn btn-link p-0 ms-1"
+                        tabindex="-1"
+                        aria-label="Open year picker"
+                        t-on-click="onPickerButtonClick">
+                    <i class="oi oi-calendar"/>
+                </button>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="year_field_widget.YearPickerPopover">
+        <div class="o_datetime_picker o_year_picker d-flex flex-column gap-2 user-select-none p-2">
+            <nav class="o_datetime_picker_header d-flex">
+                <button type="button"
+                        class="o_previous btn btn-sm opacity-75 opacity-100-hover"
+                        tabindex="-1"
+                        t-att-disabled="!canGoPrev"
+                        t-on-click="onPrev">
+                    <i class="oi oi-chevron-left"/>
+                </button>
+                <button type="button"
+                        class="o_next btn btn-sm opacity-75 opacity-100-hover"
+                        tabindex="-1"
+                        t-att-disabled="!canGoNext"
+                        t-on-click="onNext">
+                    <i class="oi oi-chevron-right"/>
+                </button>
+                <button type="button"
+                        class="o_zoom_out o_datetime_button btn opacity-75 opacity-100-hover text-truncate disabled"
+                        tabindex="-1">
+                    <strong class="o_header_part" t-esc="pageLabel"/>
+                </button>
+            </nav>
+            <div class="o_date_item_picker d-grid">
+                <div t-foreach="pageYears" t-as="y" t-key="y"
+                     class="o_date_item_cell o_datetime_button o_center cursor-pointer"
+                     t-att-class="{ o_selected: isSelected(y), o_today: isToday(y) }"
+                     t-on-click="() => this.onSelect(y)">
+                    <t t-esc="y"/>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>
