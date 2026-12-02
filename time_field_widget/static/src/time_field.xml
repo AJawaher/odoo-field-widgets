@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="time_field_widget.TimeField">
+        <div class="o_field_time d-flex align-items-center" t-ref="root">
+            <span t-if="props.readonly" class="text-truncate" t-esc="displayString"/>
+            <t t-else="">
+                <input type="text"
+                       class="o_input"
+                       autocomplete="off"
+                       t-att-id="props.id"
+                       t-att-placeholder="props.placeholder || 'HH:MM'"
+                       t-att-value="displayString"
+                       t-on-focus="onInputFocus"
+                       t-on-change="onInputChange"
+                       t-on-keydown="onInputKeydown"/>
+                <button type="button"
+                        class="o_field_time_picker_btn btn btn-link p-0 ms-1"
+                        tabindex="-1"
+                        aria-label="Open clock picker"
+                        t-on-click="onPickerButtonClick">
+                    <i class="fa fa-clock-o"/>
+                </button>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="time_field_widget.ClockPickerPopover">
+        <div class="o_clock_picker p-3 user-select-none">
+            <div class="o_clock_header d-flex justify-content-center align-items-baseline gap-1">
+                <span class="o_clock_header_part"
+                      t-att-class="{ o_active: state.mode === 'hours' }"
+                      t-on-click="() => this.setMode('hours')"
+                      t-esc="header.hour"/>
+                <span class="o_clock_header_sep">:</span>
+                <span class="o_clock_header_part"
+                      t-att-class="{ o_active: state.mode === 'minutes' }"
+                      t-on-click="() => this.setMode('minutes')"
+                      t-esc="header.minute"/>
+                <t t-if="props.showSeconds">
+                    <span class="o_clock_header_sep">:</span>
+                    <span class="o_clock_header_part text-muted" t-esc="header.second"/>
+                </t>
+            </div>
+            <div class="o_clock_hint text-center text-muted small mt-1">
+                <t t-if="state.mode === 'hours'">Select an hour</t>
+                <t t-else="">Select a minute</t>
+            </div>
+
+            <svg class="o_clock_face mt-2" viewBox="0 0 100 100" t-on-click="onFaceClick">
+                <circle cx="50" cy="50" r="48" class="o_clock_bg"/>
+
+                <t t-if="state.mode === 'hours'">
+                    <g t-foreach="hourPositions" t-as="p" t-key="p.ring + '-' + p.hour">
+                        <circle t-att-cx="p.x" t-att-cy="p.y" r="6.5"
+                                class="o_clock_cell"
+                                t-att-class="{ o_selected: p.hour === state.hour }"
+                                t-on-click.stop="() => this.selectHour(p.hour)"/>
+                        <text t-att-x="p.x" t-att-y="p.y"
+                              text-anchor="middle" dominant-baseline="central"
+                              class="o_clock_label"
+                              t-att-class="{ o_inner: p.ring === 'inner', o_selected: p.hour === state.hour }">
+                            <t t-esc="p.hour.toString().padStart(2, '0')"/>
+                        </text>
+                    </g>
+                </t>
+                <t t-else="">
+                    <circle t-foreach="minuteTicks" t-as="t" t-key="t.minute"
+                            t-att-cx="t.x" t-att-cy="t.y" r="0.9"
+                            class="o_clock_tick"/>
+                    <g t-foreach="minuteMajors" t-as="p" t-key="p.minute">
+                        <circle t-att-cx="p.x" t-att-cy="p.y" r="6.5"
+                                class="o_clock_cell"
+                                t-att-class="{ o_selected: p.minute === state.minute }"
+                                t-on-click.stop="() => this.selectMinute(p.minute)"/>
+                        <text t-att-x="p.x" t-att-y="p.y"
+                              text-anchor="middle" dominant-baseline="central"
+                              class="o_clock_label"
+                              t-att-class="{ o_selected: p.minute === state.minute }">
+                            <t t-esc="p.minute.toString().padStart(2, '0')"/>
+                        </text>
+                    </g>
+                </t>
+
+                <line x1="50" y1="50"
+                      t-att-x2="hand.x" t-att-y2="hand.y"
+                      class="o_clock_hand"/>
+                <circle cx="50" cy="50" r="1.8" class="o_clock_center"/>
+            </svg>
+        </div>
+    </t>
+
+</templates>
