@@ -14,17 +14,19 @@ Options:
 
 Examples:
 
-    <field name="opening_hour" widget="time" options="{'minutes_rounding': 15}"/>
+    <field name="opening_hour" widget="time"/>
     <field name="duration" widget="time"/>
     <field name="start_time" widget="time" options="{'show_seconds': True}"/>
 """,
     "author": "Jawaher Amara",
     "category": "Tools",
+    "website": "https://github.com/AJawaher/odoo-field-widgets",
     "license": "LGPL-3",
+    "images": ["static/description/banner.png"],
     "depends": ["web"],
     "assets": {
         "web.assets_backend": [
-            "time_field_widget/static/src/**/*",
+            "aj_time_field_widget/static/src/**/*",
         ],
     },
     "installable": True,

@@ -44,7 +44,7 @@ function polar(radius, fraction) {
 }
 
 export class ClockPickerPopover extends Component {
-    static template = "time_field_widget.ClockPickerPopover";
+    static template = "aj_time_field_widget.ClockPickerPopover";
     static props = {
         hour: Number,
         minute: Number,
@@ -175,7 +175,7 @@ export class ClockPickerPopover extends Component {
 }
 
 export class TimeField extends Component {
-    static template = "time_field_widget.TimeField";
+    static template = "aj_time_field_widget.TimeField";
     static props = {
         ...standardFieldProps,
         showSeconds: { type: Boolean, optional: true },

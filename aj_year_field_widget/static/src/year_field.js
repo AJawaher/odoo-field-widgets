@@ -9,7 +9,7 @@ const { DateTime } = luxon;
 const PAGE_SIZE = 12;
 
 export class YearPickerPopover extends Component {
-    static template = "year_field_widget.YearPickerPopover";
+    static template = "aj_year_field_widget.YearPickerPopover";
     static props = {
         value: { type: [Number, { value: null }], optional: true },
         minYear: Number,
@@ -89,7 +89,7 @@ export class YearPickerPopover extends Component {
 }
 
 export class YearField extends Component {
-    static template = "year_field_widget.YearField";
+    static template = "aj_year_field_widget.YearField";
     static props = {
         ...standardFieldProps,
         minYear: { type: Number, optional: true },

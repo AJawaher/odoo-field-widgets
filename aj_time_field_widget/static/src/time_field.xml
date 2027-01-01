@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
 
-    <t t-name="time_field_widget.TimeField">
+    <t t-name="aj_time_field_widget.TimeField">
         <div class="o_field_time d-flex align-items-center" t-ref="root">
             <span t-if="props.readonly" class="text-truncate" t-esc="displayString"/>
             <t t-else="">
@@ -25,7 +25,7 @@
         </div>
     </t>
 
-    <t t-name="time_field_widget.ClockPickerPopover">
+    <t t-name="aj_time_field_widget.ClockPickerPopover">
         <div class="o_clock_picker p-3 user-select-none">
             <div class="o_clock_header d-flex justify-content-center align-items-baseline gap-1">
                 <span class="o_clock_header_part"

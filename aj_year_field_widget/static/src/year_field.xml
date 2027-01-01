@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
 
-    <t t-name="year_field_widget.YearField">
+    <t t-name="aj_year_field_widget.YearField">
         <div class="o_field_year d-flex align-items-center" t-ref="root">
             <span t-if="props.readonly" class="text-truncate" t-esc="displayString"/>
             <t t-else="">
@@ -25,7 +25,7 @@
         </div>
     </t>
 
-    <t t-name="year_field_widget.YearPickerPopover">
+    <t t-name="aj_year_field_widget.YearPickerPopover">
         <div class="o_datetime_picker o_year_picker d-flex flex-column gap-2 user-select-none p-2">
             <nav class="o_datetime_picker_header d-flex">
                 <button type="button"

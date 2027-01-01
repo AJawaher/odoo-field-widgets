@@ -4,8 +4,8 @@ Two lightweight Odoo 19 field widgets, both LGPL-3.
 
 | Module | Summary |
 | --- | --- |
-| [`time_field_widget`](./time_field_widget) | Analog clock-face time picker for Char and Float fields. |
-| [`year_field_widget`](./year_field_widget) | Year picker with a paginated year grid for Integer, Date and Char fields. |
+| [`aj_time_field_widget`](./aj_time_field_widget) | Analog clock-face time picker for Char and Float fields. |
+| [`aj_year_field_widget`](./aj_year_field_widget) | Year picker with a paginated year grid for Integer, Date and Char fields. |
 
 See each module's own `README.md` for options and usage examples.
 

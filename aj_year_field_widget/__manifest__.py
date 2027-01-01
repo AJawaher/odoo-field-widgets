@@ -18,11 +18,13 @@ Examples:
 """,
     "author": "Jawaher Amara",
     "category": "Tools",
+    "website": "https://github.com/AJawaher/odoo-field-widgets",
     "license": "LGPL-3",
+    "images": ["static/description/banner.png"],
     "depends": ["web"],
     "assets": {
         "web.assets_backend": [
-            "year_field_widget/static/src/**/*",
+            "aj_year_field_widget/static/src/**/*",
         ],
     },
     "installable": True,
