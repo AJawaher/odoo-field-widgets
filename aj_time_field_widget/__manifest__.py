@@ -28,6 +28,9 @@ Examples:
         "web.assets_backend": [
             "aj_time_field_widget/static/src/**/*",
         ],
+        "web.assets_unit_tests": [
+            "aj_time_field_widget/static/tests/**/*",
+        ],
     },
     "installable": True,
     "application": False,

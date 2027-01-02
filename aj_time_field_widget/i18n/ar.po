@@ -1,0 +1,47 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* aj_time_field_widget
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 01:42+0000\n"
+"PO-Revision-Date: 2027-01-02 01:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: aj_time_field_widget
+#. odoo-javascript
+#: code:addons/aj_time_field_widget/static/src/time_field.xml:0
+msgid "Open clock picker"
+msgstr "فتح الساعة"
+
+#. module: aj_time_field_widget
+#. odoo-javascript
+#: code:addons/aj_time_field_widget/static/src/time_field.xml:0
+msgid "Select a minute"
+msgstr "اختر الدقيقة"
+
+#. module: aj_time_field_widget
+#. odoo-javascript
+#: code:addons/aj_time_field_widget/static/src/time_field.xml:0
+msgid "Select an hour"
+msgstr "اختر الساعة"
+
+#. module: aj_time_field_widget
+#. odoo-javascript
+#: code:addons/aj_time_field_widget/static/src/time_field.js:0
+msgid "Show seconds"
+msgstr "إظهار الثواني"
+
+#. module: aj_time_field_widget
+#. odoo-javascript
+#: code:addons/aj_time_field_widget/static/src/time_field.js:0
+msgid "Time"
+msgstr "الوقت"
