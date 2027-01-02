@@ -19,7 +19,10 @@ class Vehicle extends models.Model {
     bought = fields.Date();
     season = fields.Char();
 
-    _records = [{ id: 1, built: 2015, bought: "2018-06-15", season: "2020" }];
+    _records = [
+        { id: 1, built: 2015, bought: "2018-06-15", season: "2020" },
+        { id: 2, built: false, bought: false, season: false },
+    ];
 }
 
 defineModels([Vehicle]);
@@ -44,6 +47,12 @@ describe("aj_year_field", () => {
         expect(".o_field_widget[name=built] input").toHaveValue("2015");
         expect(".o_field_widget[name=bought] input").toHaveValue("2018");
         expect(".o_field_widget[name=season] input").toHaveValue("2020");
+    });
+
+    test("an empty integer field shows nothing, not 0", async () => {
+        // The web client loads an empty integer as 0; there is no year 0.
+        await mountView({ ...form("built"), resId: 2 });
+        expect(".o_field_widget[name=built] input").toHaveValue("");
     });
 
     test("readonly shows text, without input or button", async () => {

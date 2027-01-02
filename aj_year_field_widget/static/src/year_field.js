@@ -130,7 +130,8 @@ export class YearField extends Component {
                 return parseInt(raw, 10) || null;
             case "integer":
             default:
-                return raw;
+                // An empty integer field is loaded as 0: there is no year 0, so show it as empty.
+                return raw || null;
         }
     }
 
@@ -235,7 +236,7 @@ export const yearField = {
     },
     isEmpty: (record, fieldName) => {
         const v = record.data[fieldName];
-        return v === false || v === null || v === undefined || v === "";
+        return v === false || v === null || v === undefined || v === "" || v === 0;
     },
 };
 

@@ -22,7 +22,7 @@ git clone https://github.com/AJawaher/odoo-field-widgets.git
 
 ## Tests
 
-13 browser tests (Hoot), 7 for the time widget and 6 for the year widget, run in GitHub Actions on every push:
+14 browser tests (Hoot), 7 for each widget, run in GitHub Actions on every push:
 
 ```bash
 odoo-bin -d test -i aj_time_field_widget,aj_year_field_widget \
